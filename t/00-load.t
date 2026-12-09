@@ -2,13 +2,13 @@ use strict;
 use warnings;
 use Test::More;
 use Test::Alien;
-use Alien::ONNXRuntime;
+use Alien::libonnxruntime;
 
-alien_ok 'Alien::ONNXRuntime';
-ok defined(Alien::ONNXRuntime->cflags), 'cflags is defined';
-ok defined(Alien::ONNXRuntime->libs),   'libs is defined';
+alien_ok 'Alien::libonnxruntime';
+ok defined(Alien::libonnxruntime->cflags), 'cflags is defined';
+ok defined(Alien::libonnxruntime->libs),   'libs is defined';
 
-my $inline = Alien::ONNXRuntime->Inline('C');
+my $inline = Alien::libonnxruntime->Inline('C');
 is ref($inline), 'HASH', 'Inline returns hashref';
 like $inline->{AUTO_INCLUDE}, qr{onnxruntime_c_api\.h}, 'Inline AUTO_INCLUDE includes header';
 
