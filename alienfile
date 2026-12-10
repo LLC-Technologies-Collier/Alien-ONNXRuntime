@@ -36,6 +36,9 @@ if ($^O eq 'darwin') {
 }
 
 
+# Use pkg-config whenever libonnxruntime.pc is installed (Debian/Ubuntu/Fedora/etc.).
+# Guard the plugin because Homebrew's macOS onnxruntime formula omits libonnxruntime.pc,
+# and an unconditional PkgConfig plugin would force a share build instead of using Homebrew.
 if (system('pkg-config', '--exists', 'libonnxruntime') == 0) {
   plugin 'PkgConfig' => 'libonnxruntime';
 }
@@ -73,6 +76,8 @@ sys {
 };
 
 share {
-  start_url 'https://github.com/PDLPorters/Alien-libonnxruntime';
+  start_url 'https://github.com/microsoft/onnxruntime/archive/refs/tags/v1.20.1.tar.gz';
+  plugin Download => ();
+  plugin Extract  => 'tar.gz';
   plugin 'Build::CMake';
 };
