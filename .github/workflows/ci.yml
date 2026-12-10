@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install system onnxruntime
+        if: runner.os != 'Windows'
         uses: PDLPorters/devops/github-actions/install-dep-onnxruntime@master
       - name: 'ci-dist: target-setup-perl'
         uses: PDLPorters/devops/github-actions/ci-dist@master
